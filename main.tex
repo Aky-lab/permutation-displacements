@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{An Exact Criterion for Permutation Displacements with Frequent Extremes}
+\author{Akram Younso\\{\small Project director and contact}\\
+{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}}
+\date{\small OpenAI Codex agents developed the mathematics and prepared the manuscript.}
+\begin{document}\maketitle
+\begin{abstract}
+We characterize the displacement multisets of permutations of a finite interval when both extreme displacements occur sufficiently often. For extremes $-q$ and $v$ and width $Q=q+v$, the test uses the first moment and a family of paths on just $Q$ residues. The paths need at most $qv$ steps in total. If every present interior displacement occurs at least $qv$ times, the path condition reduces to one divisibility test. The total step bound is attained for every even width at least six. A constructive proof separates the bounded routing problem from an arbitrarily large collection of interval rotations.
+\end{abstract}
+\section{An interval problem}
+Given $N$ integers, can we order them as $\pi(i)-i$ for a permutation of $0,\ldots,N-1$? They specify the diagonal sums of a permutation matrix. Reversing the columns translates this into the X-ray convention of Bebeacua, Mansour, Postnikov and Severini \cite{xray}. Nordh \cite{nordh} discusses displacement patterns in connection with Skolem sets. The binary problem restricts each diagonal to at most one entry and is equivalent to an extremal Skolem set problem \cite{nx}. Li, Liu and Yao \cite{li} study its doubly stochastic relaxation. Here repetitions at two diagonals allow us to obtain an integral permutation even when the remaining multiplicities are irregular.
+
+Hall's theorem for finite abelian groups \cite{hall} and recent algorithms for it \cite{andersson} use cyclic or group differences. On an interval the two boundaries matter. For instance, three copies each of $-2,2$ have zero sum, yet the three even inputs cannot be permuted by steps of size two. Our test keeps track of the boundary on a group much smaller than the interval.
+
+Apart from the all-zero case, a balanced list must have extremes $-q<0<v$. Write $Q=q+v$, and let $c_r$ count the entries $r-q$, $0\le r\le Q$. Thus $N=\sum c_r$. In $\mathbb Z/Q\mathbb Z$ take
+\[
+ S=\{0,\ldots,q-1\},\qquad T=S+N .
+\]
+The \emph{path condition} asks for directed paths with initial vertices exactly $S\setminus T$ and terminal vertices exactly $T\setminus S$, each once. They may share vertices and arcs. A step $x\to x+r$ uses one unit of the common budget $c_r$, for $0<r<Q$. There is no prescribed pairing.
+\begin{theorem}\label{main}
+The path condition and $\sum r c_r=qN$ are necessary. They suffice if
+\[
+ c_0\ge v(2Q^2+qv),\qquad c_Q\ge q(2Q^2+qv).
+\]
+They also suffice independently of these bounds if $N\ge Q\sum_{0<r<Q}c_r$.
+\end{theorem}
+The first bound permits arbitrarily many interior requests. Adding $v$ lower and $q$ upper entries preserves the moment condition, all interior budgets and $N\bmod Q$. Hence along each such ray the answer stabilizes with an explicit guarantee.
+
+\section{A sharp reduction of the path test}
+\begin{lemma}\label{dag}
+Any feasible path family can be replaced by one of at most $qv$ steps without increasing the use of any step type.
+\end{lemma}
+\begin{proof}
+Superimpose its arcs with multiplicity and cancel directed cycles, including cycles running through several paths. This preserves outdegree minus indegree, namely $1_S-1_T$. Following arcs from a surplus to a deficit and subtracting one unit repeatedly decomposes the remaining acyclic flow into paths. Indeed, while following a path one cannot get stuck at a vertex of nonnegative balance. Once the balances vanish, acyclicity leaves no arcs.
+
+Number the residues $0$ to $Q-1$ in a topological ordering $f$ of the remaining flow before decomposition. Every step increases $f$ by at least one. The total increase is
+\[
+ \sum_{x\in T} f(x)-\sum_{x\in S} f(x)
+ \le\sum_{j=0}^{q-1}((Q-q+j)-j)=qv .
+\]
+\end{proof}
+Thus truncating every interior budget at $qv$ preserves the test. For fixed width, finite enumeration of the truncated possibilities suffices, even for counts presented in binary.
+\begin{corollary}
+If every positive interior count is at least $qv$, the path condition is equivalent to
+\[
+ d\mid q\quad\text{or}\quad d\mid N,\qquad d=\gcd\{r>0:c_r>0\}.
+\]
+\end{corollary}
+\begin{proof}
+Ignoring budgets, the available steps generate the subgroup of multiples of $d$, since in a finite group negative steps can be replaced by repetitions. Pairing is possible precisely when $S,T$ have equal counts in every class modulo $d$. In $S$ the classes receiving one extra representative form the initial interval of length $q\bmod d$. If nonempty it is proper and has a unique starting point in the cyclic order. Its stabilizer is trivial. This proves the alternative. Lemma~\ref{dag} makes the unrestricted pairing affordable.
+\end{proof}
+For sharpness take $q=v=h\ge3$ and $N\equiv h\bmod 2h$. Use only the interior step $1$. The endpoints lie in consecutive disjoint halves, so every path family needs at least $h^2$ steps, and the direct paths suffice. With $c_1=h^2-2h$, $c_Q=(hN-c_1)/(2h)$ and $c_0=N-c_1-c_Q$ the moment and gcd tests pass at arbitrarily large sizes. At $c_1=h^2$ the direct paths are affordable. Thus the bound on total path length is attained, and the leading constant in the uniform multiplicity guarantee cannot be reduced. 
+\section{The boundary process}
+We must fill the positions $q,\ldots,q+N-1$ by distinct outputs $i+r$. Preoccupy $0,\ldots,q-1$. Just before input $i$, every position below $i$ must have been filled, as no later output can reach it. Exactly $q$ positions are occupied in $[i,i+Q-1]$. Record their residues as marks.
+If $i$ is vacant, take $r=0$. Otherwise use $Q$ to keep its mark in the next window, or take an interior step to a free residue, moving that mark. These are all the legal transitions. A run of $N$ steps ends correctly precisely when its marks are $T$, because the last window then has $N,\ldots,N+q-1$ occupied. Subtracting $q$ gives the permutation. In particular the moves form a flow with the balances of Lemma~\ref{dag}, proving necessity along with the obvious moment.
+
+Put $J=\sum_{0<r<Q}c_r$. Reserve the steps of the chosen paths. The remaining interior steps sum to zero modulo $Q$, since the reserved increments sum to $\sum T-\sum S\equiv qN$. Place them in any order as one closed walk and cut at repeated vertices into simple cycles.
+
+Execute the cycles before the paths. Translate each cycle so that it contains both a mark and a vacancy in $S$. For example, send the tail of a step $r$ to $\min(q-1,Q-1-r)$, so its head lies outside $S$. At each marked vertex order the outgoing arc before the incoming arc, and at each vacant vertex reverse this precedence. The constraints are acyclic: a cyclic precedence around a simple cycle would require all its vertices to agree in status. On a two-cycle the two constraints coincide. A topological order therefore carries out every move legally and restores $S$.
+
+Each simple path can now be executed with the same rule at its internal vertices. Its endpoints are still marked and vacant respectively because earlier paths changed only their own endpoints. The precedence graph on a path cannot contain a cycle. After the last path the marks are $T$.
+
+Use one period of $Q$ rows for each move, making it on the row of its source residue. On all unused rows, including any tail, use the unique state-preserving extreme. If $N\ge QJ$ there is enough time. The resulting permutation has the required interior counts. Size and moment uniquely fix both extreme counts, so the state-preserving choices have used exactly the right inventory.
+
+\section{Reducing large inventories}
+Take paths as in Lemma~\ref{dag}. Protect their steps. If their total signed displacement is $u>0$, protect also $\lfloor u/q\rfloor$ lower extremes. If $u<0$, protect $\lfloor -u/v\rfloor$ upper extremes. Since there are at most $qv$ steps and each lies strictly between $-q$ and $v$, this uses at most $v(Q-1)$ lower or $q(Q-1)$ upper extremes. The remaining signed sum has absolute value less than $Q$. Set aside an additional
+\[
+ R=2Q^2+qv-Q
+\]
+balanced groups each containing $v$ lower and $q$ upper extremes. The hypotheses allow this.
+
+Remove all fixed points from the unprotected, unreserved stock. As long as possible remove $b$ copies of $-a$ and $a$ copies of $b$ for positive $a,b$. Each block is realized by a rotation by $b$ on $a+b$ consecutive positions. Its removal preserves the signed sum.
+
+\begin{lemma}
+Fewer than $Q^2$ entries remain in this stock.
+\end{lemma}
+\begin{proof}
+If all negative multiplicities are below $v$ and positive ones below $q$, there are at most $q(v-1)+v(q-1)$ entries. Otherwise, reversing signs if needed, let $a$ be the smallest negative magnitude occurring at least $v$ times. No positive magnitude occurs $a$ times, or a rotation could be removed. The smaller negative magnitudes contribute at most $(a-1)(v-1)$ entries and the positive ones at most $v(a-1)$. Their positive weight is at most $(a-1)v(v+1)/2$. The remaining negative magnitudes are at least $a$, so their number is less than $v(v+1)/2+Q$, by the imbalance bound. In all we have fewer than
+\[
+ (q-1)(2v-1)+v(v+1)/2+Q
+ =2qv+v(v-1)/2+1\le Q^2.
+\]
+\end{proof}
+
+Among any $Q$ removed blocks, counting each fixed point as a singleton, some nonempty consecutive group has total length divisible by $Q$, by repeated partial sums modulo $Q$. Discard such groups repeatedly until fewer than $Q$ blocks remain. Their total size is at most $Q(Q-1)$. Put the discarded blocks at the start as independent permutations on consecutive intervals. The remaining list has unchanged size modulo $Q$, zero signed sum and all protected paths. Its interior requests number at most
+\[
+ qv+Q^2+Q(Q-1)=R.
+\]
+The reserve supplies $QR$ rows, so the boundary construction finishes the list. This proves Theorem~\ref{main}.
+
+\section{Checks and scope}
+The accompanying constructor accepts explicit paths or constructs them in the gcd regime. Failure of its chosen paths outside that regime does not establish infeasibility. The verification script checks the mark process on all 46,225 nonidentity permutations through order eight, compares path enumeration with state search on 684 small inventories, and tests 990 larger support instances. It also checks the balanced unit-step examples on both sides of the cutoff for $3\le h\le72$. Repeated blocks are checked by their boundary states. The proof does not depend on these tests.
+\paragraph{Verification files.}
+The \href{https://github.com/Aky-lab/permutation-displacements/tree/v1.0}{versioned repository}
+includes Lean checks of selected steps. These do not formalize the full proof.
+\section*{Research support}
+I welcome support from AI research laboratories for model access and computing time to extend this work and its formal verification.
+\begin{thebibliography}{9}
+\bibitem{xray} C. Bebeacua, T. Mansour, A. Postnikov and S. Severini, On the X-rays of permutations, \href{https://arxiv.org/abs/math/0506334}{arXiv:math/0506334}.
+\bibitem{nx} G. Nordh, A note on X-rays of permutations and a problem of Brualdi and Fritscher, arXiv:1707.03928.
+\bibitem{nordh} G. Nordh, Perfect Skolem sets, \emph{Discrete Math.} 308 (2008), 1653--1664.
+\bibitem{li} B. Li, Y. Liu and Y. Yao, Binary X-rays of doubly stochastic matrices, \href{https://arxiv.org/abs/2608.01442}{arXiv:2608.01442}.
+\bibitem{hall} M. Hall, Jr., A combinatorial problem on abelian groups, \emph{Proc. Amer. Math. Soc.} 3 (1952), 584--587.
+\bibitem{andersson} J. Andersson, Constructing permutations with prescribed differences in subquadratic time, \href{https://hexagonmath.org/pdf/2612.12223v1}{Hexagon 2612.12223v1} (2026).
+\end{thebibliography}
+\end{document}

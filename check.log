@@ -1,0 +1,9 @@
+lean Checks.lean
+'routing' depends on axioms: [propext, Quot.sound]
+
+python -B check_residue_paths.py
+permutations 46225
+path tests {'pass': 660, 'fail': 24}
+large supports {'pass': 897, 'fail': 93}
+one-step threshold 210
+
